@@ -318,6 +318,18 @@ header.nav {
   color: var(--deep-plum);
   box-shadow: inset 0 0 0 1.5px var(--deep-plum);
 }
+
+/* selected button label: always show "Voted ✓" (the rank text added by the script is hidden visually) */
+.poll-shell .poll-choice input:checked + .poll-button { font-size: 0; }
+.poll-shell .poll-choice input:checked + .poll-button::after {
+  content: "Voted \2713";
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+
+
 .poll-shell .poll-card:has(input:disabled:not(:checked)) { opacity:.45; }
 .poll-shell .poll-card:has(input:disabled:not(:checked)):hover { opacity:.85; }
 

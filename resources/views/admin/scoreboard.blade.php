@@ -217,11 +217,27 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse ($results as $result)
+                            @php
+    // Rank and order are based on total votes (highest first).
+    // Equal total votes are separated by score; rows with the same votes and score share a rank.
+    $sortedResults = collect($results)
+        ->sort(fn ($a, $b) => [$b['total'], $b['score']] <=> [$a['total'], $a['score']])
+        ->values();
+    $previousKey = null;
+    $voteRank = 0;
+@endphp
+@forelse ($sortedResults as $result)
+    @php
+        $currentKey = $result['total'] . '|' . $result['score'];
+        if ($currentKey !== $previousKey) {
+            $voteRank = $loop->iteration;
+            $previousKey = $currentKey;
+        }
+    @endphp
                                 <tr>
                                     <td>
                                         {{-- Top 3 ranks get gold / silver / bronze badges; tied ranks share the same style --}}
-                                        <span class="sb-rank {{ in_array((int) $result['rank'], [1, 2, 3], true) ? 'sb-rank--' . (int) $result['rank'] : '' }}">{{ $result['rank'] }}</span>
+                                        <span class="sb-rank {{ in_array($voteRank, [1, 2, 3], true) ? 'sb-rank--' . $voteRank : '' }}">{{ $voteRank }}</span>
                                     </td>
                                     <th scope="row" class="sb-org">{{ $result['title'] }}</th>
                                     @foreach ($result['counts'] as $count)

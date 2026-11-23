@@ -30,7 +30,7 @@
 	  </h1>
       <p class="lede reveal d2">Recognising non-profits and social purpose organisations across India that use AI to tackle real-world challenges and create measurable, inclusive impact.</p>
       <div class="hero-cta reveal d3">
-        <a href="javascript:void(0);" class="btn btn-gold">Voting Opens Nov 19 <span class="arw">
+        <a href="https://aiawards.indialeadersforsocialsector.com/audience-choice-awards" class="btn btn-gold">Audience Choice Awards<span class="arw">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
   </svg>
@@ -244,6 +244,11 @@ scroll-margin-top: 100px;
 }
 }
 </style>
+
+	
+
+
+
 <section class="section poll-page" id="shortlisted-organizations">
   <div class="wrap">
     <main class="poll-shell">
@@ -256,6 +261,7 @@ scroll-margin-top: 100px;
     </main>
 	</div>
 </section>
+
 @endisset
 
 <section class="section categories-sec" id="categories">
@@ -969,7 +975,7 @@ scroll-margin-top: 100px;
 </section>
 
 <!-- ===================== REGISTER / SUBMIT ===================== -->
-<section class="section register" id="register">
+<section class="section register" id="register" style="display:none">
   <!-- <svg style="position:absolute;bottom:-100px;left:-100px;width:360px;opacity:.1;z-index:0" viewBox="0 0 200 200" aria-hidden="true">
     <g stroke="#dcb22f" stroke-width="1"><line x1="100" y1="0" x2="100" y2="200"/><line x1="0" y1="100" x2="200" y2="100"/><line x1="20" y1="20" x2="180" y2="180"/><line x1="180" y1="20" x2="20" y2="180"/></g>
   </svg> -->
@@ -1158,15 +1164,14 @@ label.check {
           </svg>
       </div>
 
-      <span>Audience Choice Awards open on 19 November 2026</span>
+      <span>Audience Choice Awards</span>
 
       <h2>Thank You for Participating!</h2>
 
       <p>Applications for The ILSS – KCADT AI Awards 2026 are now closed.</p>
       <p>Thank you all for the overwhelming response.</p>
-      <p style="margin-bottom: 2rem;">Stay tuned — the Audience Choice Awards opens on 19 November 2026, giving you the chance to champion your favourite AI solution.</p>
 
-      <a href="javascript:void(0);" class="btn btn-primary">Audience Choice Awards <span class="arw">
+      <a href="https://aiawards.indialeadersforsocialsector.com/audience-choice-awards" class="btn btn-primary">Audience Choice Awards <span class="arw">
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>

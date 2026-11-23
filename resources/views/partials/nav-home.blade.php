@@ -22,7 +22,7 @@
 
 
       <div class="nav-actions">
-        <a href="javascript:void(0);" class="btn btn-outline btn-sm" id="navRegister">Voting Opens Nov 19 <span class="arw">
+        <a href="https://aiawards.indialeadersforsocialsector.com/audience-choice-awards" class="btn btn-outline btn-sm" id="navRegister">Audience Choice Awards<span class="arw">
   <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
   </svg>
