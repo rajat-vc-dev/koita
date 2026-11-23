@@ -83,9 +83,9 @@ header.nav {
                     @error('g-recaptcha-response') <p class="poll-error" role="alert">{{ $message }}</p> @enderror
                 @endif
 
-                <input type="hidden" name="marketing_consent" value="0">
+                <input id="marketing-consent-value" type="hidden" name="marketing_consent" value="0">
                 <label class="poll-consent">
-                    <input type="checkbox" name="marketing_consent" value="1" @checked(old('marketing_consent', true))>
+                    <input id="marketing-consent" type="checkbox" name="marketing_consent" value="1" @checked(old('marketing_consent', false))>
                     <span>I agree to receive marketing communications, campaigns, and relevant updates from ILSS.</span>
                 </label>
                 @error('marketing_consent') <p class="poll-error" role="alert">{{ $message }}</p> @enderror

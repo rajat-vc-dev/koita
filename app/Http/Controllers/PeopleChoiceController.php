@@ -74,7 +74,8 @@ class PeopleChoiceController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email:rfc', 'max:255'],
-            'marketing_consent' => ['nullable', 'boolean'],
+            // The hidden form field always submits 0 when the optional checkbox is off.
+            'marketing_consent' => ['required', 'boolean'],
             'g-recaptcha-response' => [$captchaRequired ? 'required' : 'nullable', 'string', new RecaptchaV2],
         ], [
             'g-recaptcha-response.required' => 'Please complete the reCAPTCHA verification.',

@@ -32,6 +32,8 @@ $(function () {
     $registration.on('submit', function (event) {
         const $name = $('#poll-name');
         const $email = $('#poll-email');
+        const $marketingConsent = $('#marketing-consent');
+        const $marketingConsentValue = $('#marketing-consent-value');
         const $captcha = $('#poll-captcha-widget');
         const $fields = $name.add($email).add($captcha);
         let $firstInvalid = $();
@@ -57,6 +59,11 @@ $(function () {
 
         if ($captcha.find('.g-recaptcha').length && (typeof grecaptcha === 'undefined' || !grecaptcha.getResponse())) {
             fail($captcha, 'Please complete the reCAPTCHA verification.');
+        }
+
+        // Keep the optional consent value explicit for both client and server validation.
+        if ($marketingConsent.length && $marketingConsentValue.length) {
+            $marketingConsentValue.val($marketingConsent.is(':checked') ? '1' : '0');
         }
 
         if ($firstInvalid.length) {
