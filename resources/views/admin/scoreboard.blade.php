@@ -197,12 +197,20 @@
         <div class="card sb-card mt-4">
             <div class="card-body">
                 <h4 class="sb-title">Audience Choice Awards results</h4>
-                <p class="sb-count">{{ number_format($ballotCount) }} submitted {{ Str::plural('vote', $ballotCount) }}</p>
-                <p class="sb-note">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                    <span>First choice earns 5 points, down to 1 point for fifth choice. Ties favor more first choices, then more second choices, and so on.</span>
-                </p>
+                @php
+                    // Total votes = every ranked choice across all ballots (sum of the "Total votes" column).
+                    $totalVotes = collect($results)->sum('total');
 
+                    // Unique voters = distinct emails among submitted ballots, so repeat submissions by the same person count once.
+                    // Uses $uniqueVoterCount if the controller passes it; otherwise it is counted here from the ballot model.
+                    if (! isset($uniqueVoterCount)) {
+                        $firstBallot = $ballots->first();
+                        $uniqueVoterCount = $firstBallot
+                            ? $firstBallot->newQuery()->whereNotNull('ballot_submitted_at')->distinct()->count('email')
+                            : 0;
+                    }
+                @endphp
+                <p class="sb-count">{{ number_format($uniqueVoterCount) }} Unique {{ Str::plural('Voter', $uniqueVoterCount) }} | Total {{ number_format($totalVotes) }} {{ Str::plural('Vote', $totalVotes) }}</p>
                 <div class="table-responsive sb-table-wrap">
                     <table class="table sb-table">
                         <thead>
@@ -210,10 +218,9 @@
                                 <th scope="col">Rank</th>
                                 <th scope="col">Organization</th>
                                 @foreach ($weights as $choice => $weight)
-                                    <th scope="col" class="text-right">Choice {{ $choice }} <span class="d-block text-muted">({{ $weight }} {{ Str::plural('point', $weight) }})</span></th>
+                                    <th scope="col" class="text-right">Choice {{ $choice }}</th>
                                 @endforeach
                                 <th scope="col" class="text-right">Total votes</th>
-                                <th scope="col" class="text-right">Score</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -245,12 +252,9 @@
                                         <td class="text-right sb-num {{ (int) $count === 0 ? 'sb-zero' : '' }}">{{ number_format($count) }}</td>
                                     @endforeach
                                     <td class="text-right sb-num">{{ number_format($result['total']) }}</td>
-                                    <td class="text-right">
-                                        <span class="sb-score sb-num">{{ number_format($result['score']) }}</span>
-                                    </td>
                                 </tr>
                             @empty
-                                <tr><td colspan="{{ count($weights) + 4 }}" class="text-center text-muted sb-empty">No shortlisted organizations or votes yet.</td></tr>
+                                <tr><td colspan="{{ count($weights) + 3 }}" class="text-center text-muted sb-empty">No shortlisted organizations or votes yet.</td></tr>
                             @endforelse
                         </tbody>
                     </table>
