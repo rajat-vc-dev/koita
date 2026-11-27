@@ -274,7 +274,19 @@ class PeopleChoiceController extends Controller
         foreach ($recipients as $key => $recipient) {
             try {
                 $template = EmailTemplate::query()->where('key', $key)->firstOrFail();
-                Mail::to($recipient)->send(new TemplatedMail($template, $data));
+                $pending = Mail::to($recipient);
+
+                // The voter confirmation is also copied to the admin as BCC, so the admin
+                // receives this message in addition to the separate admin ballot email.
+                if ($key === EmailTemplate::USER_PEOPLE_CHOICE_CONFIRMATION) {
+                    $admin = config('koita.admin_email');
+
+                    if (is_string($admin) && $admin !== '' && strcasecmp($admin, (string) $recipient) !== 0) {
+                        $pending->bcc($admin);
+                    }
+                }
+
+                $pending->send(new TemplatedMail($template, $data));
                 if ($key === EmailTemplate::USER_PEOPLE_CHOICE_CONFIRMATION) {
                     $confirmationSent = true;
                 }
