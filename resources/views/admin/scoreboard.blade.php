@@ -191,6 +191,16 @@
         .scoreboard .pagination {
             margin-bottom: 0;
         }
+        .scoreboard .sb-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+        .scoreboard .sb-section-head .sb-title {
+            margin-bottom: 0;
+        }
     </style>
 
     <div class="scoreboard">
@@ -264,7 +274,12 @@
 
         <section class="card sb-card mt-4 mb-4" id="submitted-ballots" aria-labelledby="submitted-ballots-title">
             <div class="card-body">
-                <h4 id="submitted-ballots-title" class="sb-title mb-3">Submitted votes</h4>
+                <div class="sb-section-head">
+                    <h4 id="submitted-ballots-title" class="sb-title">Submitted votes</h4>
+                    <a href="{{ route('admin.scoreboard.export') }}" class="btn btn-success btn-sm">
+                        <i class="ti-download"></i> Download Excel
+                    </a>
+                </div>
                 <div class="table-responsive sb-table-wrap">
                     <table class="table sb-table">
                         <thead>

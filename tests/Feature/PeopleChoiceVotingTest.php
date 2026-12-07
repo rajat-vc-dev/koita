@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
+use ZipArchive;
 
 class PeopleChoiceVotingTest extends TestCase
 {
@@ -233,7 +234,8 @@ class PeopleChoiceVotingTest extends TestCase
 
         $response = $this->actingAs(User::factory()->superAdmin()->create())->get($url)
             ->assertOk()
-            ->assertSee('2 submitted ballots')
+            ->assertSee('2 Unique Voters | Total 8 Votes')
+            ->assertSee(route('admin.scoreboard.export'), false)
             ->assertSee('voter0@example.org')
             ->assertSee('voter1@example.org')
             ->assertDontSee('voter2@example.org')
@@ -248,6 +250,60 @@ class PeopleChoiceVotingTest extends TestCase
         $this->assertSame([1, 1, 3, 4, 5], array_column($results, 'rank'));
         $this->assertSame([1 => 1, 2 => 0, 3 => 1, 4 => 0, 5 => 0], $results[0]['counts']);
         $this->assertSame([1 => 0, 2 => 2, 3 => 0, 4 => 0, 5 => 0], $results[2]['counts']);
+    }
+
+    public function test_submitted_votes_download_as_the_sample_excel_report(): void
+    {
+        config(['koita.shortlist_enabled' => true]);
+
+        $first = $this->entry('Anudip Foundation for Social Welfare');
+        $second = $this->entry('Digital Green India');
+        $submitted = PeopleChoiceVoter::query()->create([
+            'name' => 'Chandni Rai',
+            'email' => 'chandnirai2424@gmail.com',
+            'ballot_submitted_at' => now(),
+        ]);
+        $unsubmitted = PeopleChoiceVoter::query()->create([
+            'name' => 'Pending voter',
+            'email' => 'pending@example.org',
+        ]);
+
+        foreach ([$first, $second] as $rank => $entry) {
+            DB::table('people_choice_votes')->insert([
+                'voter_id' => $submitted->id,
+                'applicant_id' => $entry->applicant_id,
+                'profile_title' => $entry->title,
+                'rank' => $rank + 1,
+            ]);
+        }
+
+        $this->get(route('admin.scoreboard.export'))->assertNotFound();
+
+        $response = $this->actingAs(User::factory()->superAdmin()->create())
+            ->get(route('admin.scoreboard.export'))
+            ->assertOk()
+            ->assertDownload();
+
+        $path = tempnam(sys_get_temp_dir(), 'xlsx');
+        file_put_contents($path, $response->streamedContent());
+        $zip = new ZipArchive;
+        $this->assertTrue($zip->open($path) === true);
+        $sheet = $zip->getFromName('xl/worksheets/sheet1.xml');
+        $zip->close();
+        unlink($path);
+
+        $this->assertStringContainsString('Audience Choice Awards results', $sheet);
+        $this->assertStringContainsString('1 Unique Voter | Total 2 Votes', $sheet);
+        $this->assertStringContainsString('Voter name', $sheet);
+        $this->assertStringContainsString('Marketing checkbox', $sheet);
+        $this->assertStringContainsString('Ranked choices', $sheet);
+        $this->assertStringContainsString('No. of votes', $sheet);
+        $this->assertStringContainsString('Chandni Rai', $sheet);
+        $this->assertStringContainsString('chandnirai2424@gmail.com', $sheet);
+        $this->assertStringContainsString('Unchecked', $sheet);
+        $this->assertStringContainsString('1 Anudip Foundation for Social Welfare&#10;2 Digital Green India', $sheet);
+        $this->assertStringContainsString('<v>2</v>', $sheet);
+        $this->assertStringNotContainsString($unsubmitted->email, $sheet);
     }
 
     public function test_home_shows_public_shortlist_before_awards(): void

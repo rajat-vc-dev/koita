@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PeopleChoiceVoter;
 use App\Models\ShortlistEntry;
+use App\Support\AudienceChoiceResultsExport;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ScoreboardController extends Controller
 {
@@ -76,5 +78,10 @@ class ScoreboardController extends Controller
             ->groupBy('voter_id');
 
         return view('admin.scoreboard', compact('results', 'weights', 'ballotCount', 'ballots', 'rankedChoices'));
+    }
+
+    public function export(): StreamedResponse
+    {
+        return AudienceChoiceResultsExport::download();
     }
 }
